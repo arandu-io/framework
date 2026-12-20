@@ -55,10 +55,12 @@ type ApplicationBuilder struct {
 	commands   []console.Command
 	schedule   []Task
 	jobs       []func(*queue.Worker) error
-	seed       func(context.Context, []string) (string, error)
-	tenants    func(context.Context) ([]string, error)
-	prunables  map[string]func(context.Context) (int, error)
-	translator *translation.Translator
+	// servedQueues are drained inside serve; see WithServedQueues.
+	servedQueues []string
+	seed         func(context.Context, []string) (string, error)
+	tenants      func(context.Context) ([]string, error)
+	prunables    map[string]func(context.Context) (int, error)
+	translator   *translation.Translator
 
 	validation         []validation.Provider
 	validationRequests []validation.RequestRules
@@ -318,6 +320,18 @@ func (b *ApplicationBuilder) Create() (*Application, error) {
 	if err != nil {
 		_ = d.Close()
 		return nil, err
+	}
+
+	if len(b.servedQueues) > 0 {
+		if err := checkServedQueues(b.servedQueues); err != nil {
+			_ = d.Close()
+			return nil, err
+		}
+		if jobs == nil {
+			_ = d.Close()
+			return nil, errors.New("arandu: WithServedQueues names queues to drain, and no job handler is registered with WithJobs or by a provider")
+		}
+		a.Register(servedQueuesModule(a, d, jobs, b.servedQueues))
 	}
 
 	commands := builtins(a, builtinParts{
