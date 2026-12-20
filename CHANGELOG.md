@@ -2,6 +2,10 @@
 
 ## [v0.73.0](https://github.com/arandu-io/framework/compare/v0.72.0...v0.73.0) - 2026-12-20
 
+**Full Changelog**: https://github.com/arandu-io/framework/compare/v0.72.0...v0.73.0
+
+## [v0.73.0](https://github.com/arandu-io/framework/compare/v0.72.0...v0.73.0) - 2026-12-20
+
 - **foundation: `WithServedQueues(queues...)`** drains the named queues inside `serve`, one hesape worker per queue started with the Background loops and built as `queue:work` builds its own. A monolithic deployment (one service, its database and its shared store) needs no worker process. A worker that stops on its own is started again; shutdown waits for the jobs in hand. An empty name, a name given twice or served queues with no job handler stop `Create`.
 
 ## [v0.72.0](https://github.com/arandu-io/framework/compare/v0.71.0...v0.72.0) - 2026-11-21
