@@ -24,8 +24,8 @@ go 1.26.10
 // S3 protocol with a signature written in it, so it brings no SDK and nothing
 // third-party.
 require (
-	github.com/arandu-io/hesape v0.111.0
-	github.com/arandu-io/hesape/filesystem/s3 v0.11.0
+	github.com/arandu-io/hesape v0.113.3
+	github.com/arandu-io/hesape/filesystem/s3 v0.12.0
 )
 
 require (
